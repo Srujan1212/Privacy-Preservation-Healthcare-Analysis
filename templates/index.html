@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Privacy AI Assistant</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+width:400px;
+}
+
+h2{
+margin-bottom:20px;
+color:#2a5298;
+}
+
+input{
+width:80%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+margin-bottom:20px;
+font-size:16px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:#2a5298;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1e3c72;
+}
+
+.result{
+margin-top:20px;
+font-size:20px;
+color:#333;
+font-weight:bold;
+}
+
+.loader{
+display:none;
+margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Privacy Preserving AI Assistant</h2>
+
+<input id="disease" placeholder="Enter Disease (ex: diabetes)">
+
+<br>
+
+<button onclick="send()">Get Count</button>
+
+<div class="loader" id="loading">
+⏳ Processing...
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function send(){
+
+document.getElementById("loading").style.display="block"
+document.getElementById("result").innerHTML=""
+
+fetch("/query",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+disease:document.getElementById("disease").value
+})
+})
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("loading").style.display="none"
+
+document.getElementById("result").innerHTML =
+"Total Patients : " + data.count
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
